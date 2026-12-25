@@ -1,10 +1,9 @@
-#include <iostream>
 #include <string>
 using namespace std;
 
 // 1. Node Linked List Master Menu (Modul Admin & Kasir)
 struct MenuNode {
-string kodeMenu;
+    string kodeMenu;
     string namaMenu;
     string kategori;
     double harga;
@@ -18,7 +17,6 @@ struct CartItem {
     double hargaSatuan;
     int qty;
     double subtotal;
-    CartItem* next;
 };
 
 // 3. Node Queue Antrean Dapur & Linked List Riwayat (Modul Kasir & Dapur)
@@ -28,4 +26,13 @@ struct OrderNode {
     string detailPesanan;
     double totalBayar;
     OrderNode* next;
+};
+
+// 4. Node Linked List Riwayat (Modul Kasir & Dapur)
+struct HistoryNode {
+    int noAntrean;
+    string namaPelanggan;
+    string detailPesanan;
+    double totalBayar;
+    HistoryNode* next;
 };
