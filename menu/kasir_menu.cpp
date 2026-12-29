@@ -121,7 +121,11 @@ int kasirMenu(StackCart &s, QueueDapur &q) {
           };
 
           enqueue(q, finalOrder);
+          resetStack(s); // Reset stack after checkout
           cout << "Pesanan telah ditambahkan ke antrean." << endl;
+          
+          // TODO: Implement "Input Pesanan Pelanggan Lain?" here
+
         } else {
           cout << "Checkout dibatalkan." << endl;
         }
