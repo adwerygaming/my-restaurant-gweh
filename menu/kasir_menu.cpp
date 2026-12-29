@@ -133,6 +133,7 @@ int kasirMenu(StackCart &s, QueueDapur &q) {
         break;
       case 0: {
         resetStack(s);
+        opt = 0;
         break;
       }
 
