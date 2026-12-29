@@ -9,6 +9,8 @@ void cleanup() {
     
 }
 
+//! Menu nya di pisah ke folder `./menu` yaaa
+
 int main() {
     cout << "==========================================" << endl;
     cout << "Sistem Manajemen Pesanan & Dapur Restoran" << endl;
