@@ -4,7 +4,8 @@
 
 using namespace std;
 
-#define QUEUE_MAX 16
+// TODO: what if the queue were full? queue size must be bigger than stack size.
+#define QUEUE_MAX 32
 
 struct QueueDapur {
     int front, rear;
@@ -39,7 +40,8 @@ void enqueue(QueueDapur &q, OrderItem order) {
 }
 
 void dequeue(QueueDapur &q) {
-    q.front++; // only increment the front not deleing the data. and yes it has leftover
+    // only increment the front not deleing the data. and yes it has leftover
+    q.front++; 
     
     if (q.front > q.rear) {
         q.front = -1;

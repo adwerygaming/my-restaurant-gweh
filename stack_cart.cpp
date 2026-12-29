@@ -5,7 +5,8 @@
 
 using namespace std;
 
-#define STACK_MAX 64
+// stack are per customer, reset when customer checkout.
+#define STACK_MAX 16
 
 struct StackCart {
   int top;
@@ -21,7 +22,9 @@ bool isEmpty(StackCart &s) {
     return res; 
 }
 
-bool isFull(StackCart &s) { return s.top == STACK_MAX - 1; }
+bool isFull(StackCart &s) { 
+  return s.top == STACK_MAX - 1;
+}
 
 void push(StackCart &s, CartItem nilai) {
   if (isFull(s)) {
@@ -40,4 +43,14 @@ void pop(StackCart &s) {
     cout << "[Stack] Pop: " << s.data[s.top].namaMenu << " (x" << s.data[s.top].qty << ") dikeluarkan.\n";
     s.top--;
   }
+}
+
+void resetStack(StackCart &s) {
+  s.top = -1;
+
+  for (int i = 0; i <= s.top; i++) {
+    s.data[i] = CartItem();
+  }
+  
+  cout << "[Stack] Stack direset.\n";
 }
