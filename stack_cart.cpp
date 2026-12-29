@@ -18,7 +18,7 @@ void initStack(StackCart &s) {
 }
 
 bool isEmpty(StackCart &s) {
-    bool res = s.top == -1;
+    bool res = (s.top == -1);
     return res; 
 }
 
