@@ -1,7 +1,10 @@
 #include <iostream>
 #include "stack_cart.cpp"
 #include "queue_dapur.cpp"
+
 #include "menu/admin_menu.cpp"
+#include "menu/kasir_menu.cpp"
+#include "menu/dapur_menu.cpp"
 
 using namespace std;
 
@@ -37,23 +40,27 @@ int main() {
                 adminMenu();
                 break;
             }
+
             case 2: {
-                // Kasir functionality
-                cout << "[Kasir] Fitur Kasir belum diimplementasikan." << endl;
+                kasirMenu(stackCart, queueDapur);
                 break;
             }
+
             case 3: {
-                // Dapur functionality
-                cout << "[Dapur] Fitur Dapur belum diimplementasikan." << endl;
+                dapurMenu(queueDapur);
                 break;
             }
+
             case 0: {
                 cleanup();
                 cout << "Keluar dari sistem." << endl;
+                roleOpt = 0;
                 break;
             }
-            default:
+
+            default: {
                 cout << "Pilihan tidak valid. Silakan coba lagi." << endl;
+            }
         }
     }
     
