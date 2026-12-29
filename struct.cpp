@@ -1,3 +1,5 @@
+#pragma once
+
 #include <string>
 using namespace std;
 
@@ -22,13 +24,12 @@ struct CartItem {
 };
 
 // 3. Node Queue Antrean Dapur & Linked List Riwayat (Modul Kasir & Dapur)
-// Linked List
-struct OrderNode {
+// Queue
+struct OrderItem {
     int noAntrean;
     string namaPelanggan;
     string detailPesanan;
     double totalBayar;
-    OrderNode* next;
 };
 
 // 4. Node Linked List Riwayat (Modul Kasir & Dapur)
