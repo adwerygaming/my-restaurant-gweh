@@ -1,6 +1,7 @@
 #include <iostream>
 #include "stack_cart.cpp"
 #include "queue_dapur.cpp"
+#include "menu/admin_menu.cpp"
 
 using namespace std;
 
@@ -31,8 +32,7 @@ int main() {
 
         switch (roleOpt) {
             case 1: {
-                // Admin functionality
-                cout << "[Admin] Fitur Admin belum diimplementasikan." << endl;
+                adminMenu();
                 break;
             }
             case 2: {
