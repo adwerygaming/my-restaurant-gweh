@@ -1,33 +1,29 @@
 #pragma once
 
 #include <iostream>
+
 #include "struct.cpp"
+#include "master_data.cpp"
 
 using namespace std;
 
-// stack are per customer, reset when customer checkout.
-#define STACK_MAX 16
+StackCart &s = stackCart;
 
-struct StackCart {
-  int top;
-  CartItem data[STACK_MAX];
-};
-
-void initStack(StackCart &s) {
+void initStack() {
   s.top = -1; 
 }
 
-bool isEmpty(StackCart &s) {
+bool isStackEmpty() {
     bool res = (s.top == -1);
     return res; 
 }
 
-bool isFull(StackCart &s) { 
+bool isStackFull() { 
   return s.top == STACK_MAX - 1;
 }
 
-void push(StackCart &s, CartItem nilai) {
-  if (isFull(s)) {
+void push(CartItem nilai) {
+  if (isStackFull()) {
     cout << "[Stack] Overflow! Tumpukan Penuh.\n";
   } else {
     s.top++;
@@ -36,8 +32,8 @@ void push(StackCart &s, CartItem nilai) {
   }
 }
 
-void pop(StackCart &s) {
-  if (isEmpty(s)) {
+void popStack() {
+  if (isStackEmpty()) {
     cout << "[Stack] Underflow! Tumpukan Kosong.\n";
   } else {
     cout << "[Stack] Pop: " << s.data[s.top].namaMenu << " (x" << s.data[s.top].qty << ") dikeluarkan.\n";
@@ -45,7 +41,7 @@ void pop(StackCart &s) {
   }
 }
 
-void resetStack(StackCart &s) {
+void resetStack() {
   s.top = -1;
 
   for (int i = 0; i <= s.top; i++) {

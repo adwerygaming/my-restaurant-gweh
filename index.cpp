@@ -1,4 +1,6 @@
 #include <iostream>
+
+#include "master_data.cpp"
 #include "stack_cart.cpp"
 #include "queue_dapur.cpp"
 #include "list_menu.cpp"
@@ -9,26 +11,20 @@
 
 using namespace std;
 
-void cleanup()
-{
+void cleanup() {
+    
 }
 
 //! Menu nya di pisah ke folder `./menu` yaaa
 
-int main()
-{
+int main() {
     cout << "==========================================" << endl;
     cout << "Sistem Manajemen Pesanan & Dapur Restoran" << endl;
     cout << "==========================================" << endl;
 
-    ListMenu listMenu;
     initListMenu(listMenu);
-
-    StackCart stackCart;
-    initStack(stackCart);
-
-    QueueDapur queueDapur;
-    initQueue(queueDapur);
+    initStack();
+    initQueue();
 
     int roleOpt = -1;
     while (roleOpt != 0)

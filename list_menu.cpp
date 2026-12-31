@@ -25,12 +25,12 @@ bool isMenuEmpty(const ListMenu &list)
 
 string generateMenuCode(ListMenu &list)
 {
-    string angka = to_string(list.counter++);
+    string angka = to_string(list.counter++); 
     while (angka.length() < 3)
     {
         angka = "0" + angka;
     }
-    return "MN" + angka;
+    return "MN" + angka; // MN001, MN002, MN003, ...
 }
 
 void insertMenu(ListMenu &list, const string &kodeMenu, const string &namaMenu,

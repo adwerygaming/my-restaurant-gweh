@@ -4,13 +4,18 @@
 
 #include "../stack_cart.cpp"
 #include "../queue_dapur.cpp"
+#include "../list_menu.cpp"
 
 using namespace std;
 
 CartItem findItemByCode(string kode) {
-  //TODO: Implementasi pencarian item berdasarkan kode dari menu linked list dengan linear search (@gantengbetgas)
+  //TODO: Implementasi pencarian item berdasarkan kode dari menu linked list dengan linear search (@GremYreep)
   // Return true jika ditemukan, false jika tidak ditemukan
-  return CartItem(); 
+
+  MenuNode *found = findMenuByCode(list, kode);
+  if (found != nullptr) {
+    return found->data;
+  }
 }
 
 void addToCart(StackCart &s) {
@@ -31,7 +36,7 @@ void addToCart(StackCart &s) {
 
   //? Individual? or merged to single item w/ qty?
   for (int i = 0; i < qty; i++) {
-    push(s, found);
+    push(found);
   }
 
   cout << "Menambahkan " << qty << " " << found.namaMenu << " ke keranjang sebnayak " << qty << "." << endl;
@@ -40,17 +45,17 @@ void addToCart(StackCart &s) {
 void removeLastCart(StackCart &s) {
   //? Implement delete by index instead of last item?
 
-  if (isEmpty(s)) {
+  if (isStackEmpty()) {
     cout << "Keranjang kosong. Tidak ada pesanan untuk dihapus." << endl;
   } else {
     CartItem removedItem = s.data[s.top];
-    pop(s);
+    popStack();
     cout << "Pesanan " << removedItem.namaMenu << " (x" << removedItem.qty << ") telah dihapus dari keranjang." << endl;
   }
 }
 
 void showCart(StackCart &s) {
-  if (isEmpty(s)) {
+  if (isStackEmpty()) {
     cout << "Keranjang kosong. Tidak ada pesanan untuk ditampilkan." << endl;
   } else {
     cout << "Daftar Pesanan di Keranjang:" << endl;
@@ -64,7 +69,7 @@ void showCart(StackCart &s) {
 }
 
 void checkOut(StackCart &s, QueueDapur &q) {
-  if (isEmpty(s)) {
+  if (isStackEmpty()) {
     cout << "Keranjang kosong. Tidak ada pesanan untuk checkout." << endl;
     return;
   }
@@ -103,8 +108,8 @@ void checkOut(StackCart &s, QueueDapur &q) {
         .totalBayar = totalBayar,
     };
 
-    enqueue(q, finalOrder);
-    resetStack(s); // Reset stack after checkout
+    enqueue(finalOrder);
+    resetStack(); // Reset stack after checkout
     cout << "Pesanan telah ditambahkan ke antrean." << endl;
 
     // TODO: Implement "Input Pesanan Pelanggan Lain?" here
@@ -153,7 +158,7 @@ int kasirMenu(StackCart &s, QueueDapur &q) {
 
       // exit
       case 0: {
-        resetStack(s);
+        resetStack();
         opt = 0;
         break;
       }
