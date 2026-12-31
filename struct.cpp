@@ -3,17 +3,7 @@
 #include <string>
 using namespace std;
 
-// 1. Node Linked List Master Menu (Modul Admin & Kasir)
-// Linked List
-struct MenuNode {
-    string kodeMenu;
-    string namaMenu;
-    string kategori;
-    double harga;
-    MenuNode* next;
-};
-
-// 2. Node Stack Keranjang Sementara (Modul Kasir)
+// 1. Node Stack Keranjang Sementara (Modul Kasir)
 // Stack
 struct CartItem {
     string kodeMenu;
@@ -21,6 +11,13 @@ struct CartItem {
     double hargaSatuan;
     int qty;
     double subtotal;
+};
+
+// 2. Node Linked List Master Menu (Modul Admin & Kasir)
+// Linked List
+struct MenuNode {
+    CartItem data;
+    MenuNode* next;
 };
 
 // 3. Node Queue Antrean Dapur & Linked List Riwayat (Modul Kasir & Dapur)

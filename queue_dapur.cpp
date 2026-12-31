@@ -1,32 +1,29 @@
 #pragma once
 #include <iostream>
+
 #include "struct.cpp"
+#include "master_data.cpp"
+#include "models/queue_dapur.cpp"
 
 using namespace std;
 
-// TODO: what if the queue were full? queue size must be bigger than stack size.
-#define QUEUE_MAX 32
+QueueDapur &q = queueDapur;
 
-struct QueueDapur {
-    int front, rear;
-    OrderItem data[QUEUE_MAX];
-};
-
-void initQueue(QueueDapur &q) {
+void initQueue() {
     q.front = -1;
     q.rear = -1;
 }
 
-bool isQueueEmpty(QueueDapur q) {
+bool isQueueEmpty() {
     return q.front == -1;
 }
 
-bool isQueueFull(QueueDapur q) {
+bool isQueueFull() {
     return q.rear == QUEUE_MAX - 1;
 }
 
-void enqueue(QueueDapur &q, OrderItem order) {
-    if (isQueueFull(q)) {
+void enqueue(OrderItem order) {
+    if (isQueueFull()) {
         cout << "[Queue] Antrian Penuh!";
         return;
     }
@@ -39,7 +36,7 @@ void enqueue(QueueDapur &q, OrderItem order) {
     cout << "[Queue] Order " << order.noAntrean << " masuk ke antrian di indeks " << q.rear << endl;
 }
 
-void dequeue(QueueDapur &q) {
+void dequeue() {
     // only increment the front not deleing the data. and yes it has leftover
     q.front++; 
     
