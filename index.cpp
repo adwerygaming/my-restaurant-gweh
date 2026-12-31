@@ -11,13 +11,15 @@
 
 using namespace std;
 
-void cleanup() {
+void cleanup()
+{
     clearListMenu();
 }
 
 //! Menu nya di pisah ke folder `./menu` yaaa
 
-int main() {
+int main()
+{
     cout << "==========================================" << endl;
     cout << "Sistem Manajemen Pesanan & Dapur Restoran" << endl;
     cout << "==========================================" << endl;
@@ -25,6 +27,8 @@ int main() {
     initListMenu();
     initStack();
     initQueue();
+    initListRiwayat();
+    initMasterRiwayat();
 
     int roleOpt = -1;
     while (roleOpt != 0)
@@ -41,7 +45,7 @@ int main() {
         {
         case 1:
         {
-            adminMenu(listMenu);
+            adminMenu();
             break;
         }
 

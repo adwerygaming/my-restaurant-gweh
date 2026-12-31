@@ -2,16 +2,17 @@
 
 #include <iostream>
 #include "../list_menu.cpp"
+#include "../list_riwayat.cpp"
 
 using namespace std;
 
-void addMenu(ListMenu &list)
+void addMenu()
 {
   cout << "===========================" << endl;
   cout << "Pembuatan Menu Baru" << endl;
   cout << "===========================" << endl;
 
-  string kode = generateMenuCode(list);
+  string kode = generateMenuCode();
   cout << "Kode Menu (Otomatis): " << kode << endl;
 
   cin.ignore(); // Bersihkan newline setelah 'cin >> opt' (cukup sekali)
@@ -26,14 +27,14 @@ void addMenu(ListMenu &list)
   double harga;
   cin >> harga;
 
-  insertMenu(list, kode, nama, harga);
+  insertMenu(kode, nama, harga);
   cout << "[Admin] Menu " << nama << " (" << kode
        << ") berhasil ditambahkan." << endl;
 }
 
-void removeMenu(ListMenu &list)
+void removeMenu()
 {
-  if (isMenuEmpty(list))
+  if (isMenuEmpty())
   {
     cout << "Daftar menu kosong. Tidak ada menu untuk dihapus." << endl;
     return;
@@ -43,7 +44,7 @@ void removeMenu(ListMenu &list)
   string kode;
   cin >> kode;
 
-  if (deleteMenu(list, kode))
+  if (deleteMenu(kode))
   {
     cout << "[Admin] Menu dengan kode " << kode << " berhasil dihapus." << endl;
   }
@@ -53,9 +54,9 @@ void removeMenu(ListMenu &list)
   }
 }
 
-void showMenu(const ListMenu &list)
+void showMenu()
 {
-  if (isMenuEmpty(list))
+  if (isMenuEmpty())
   {
     cout << "Daftar menu kosong. Tidak ada menu untuk ditampilkan." << endl;
     return;
@@ -71,7 +72,30 @@ void showMenu(const ListMenu &list)
   }
 }
 
-void adminMenu(ListMenu &list)
+void showLaporan()
+{
+  if (isRiwayatEmpty())
+  {
+    cout << "Riwayat penjualan masih kosong." << endl;
+    return;
+  }
+
+  // TODO: Implementasi sorting riwayat berdasarkan totalBayar terbesar (@gantengbetgas)
+
+  cout << "\n=== Laporan Penjualan (" << listRiwayat.count << " transaksi) ===" << endl;
+  HistoryNode *curr = listRiwayat.head;
+  while (curr != nullptr)
+  {
+    cout << "- Antrean #" << curr->noAntrean
+         << " | " << curr->namaPelanggan
+         << " | " << curr->detailPesanan
+         << " | Rp" << curr->totalBayar << endl;
+    curr = curr->next;
+  }
+  cout << "Total Pendapatan: Rp" << getTotalPendapatan() << endl;
+}
+
+void adminMenu()
 {
   int opt = -1;
   while (opt != 0)
@@ -80,6 +104,7 @@ void adminMenu(ListMenu &list)
     cout << "1. Tambah Menu" << endl;
     cout << "2. Hapus Menu" << endl;
     cout << "3. Lihat Menu" << endl;
+    cout << "4. Laporan Penjualan" << endl;
     cout << "0. Kembali ke Menu Utama" << endl;
     cout << "Pilihan: ";
     cin >> opt;
@@ -88,19 +113,25 @@ void adminMenu(ListMenu &list)
     {
     case 1:
     {
-      addMenu(list);
+      addMenu();
       break;
     }
 
     case 2:
     {
-      removeMenu(list);
+      removeMenu();
       break;
     }
 
     case 3:
     {
-      showMenu(list);
+      showMenu();
+      break;
+    }
+
+    case 4:
+    {
+      showLaporan();
       break;
     }
 
