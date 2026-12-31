@@ -12,7 +12,7 @@
 using namespace std;
 
 void cleanup() {
-    
+    clearListMenu();
 }
 
 //! Menu nya di pisah ke folder `./menu` yaaa
@@ -22,7 +22,7 @@ int main() {
     cout << "Sistem Manajemen Pesanan & Dapur Restoran" << endl;
     cout << "==========================================" << endl;
 
-    initListMenu(listMenu);
+    initListMenu();
     initStack();
     initQueue();
 
@@ -60,7 +60,6 @@ int main() {
         case 0:
         {
             cleanup();
-            clearListMenu(listMenu);
             cout << "Keluar dari sistem." << endl;
             roleOpt = 0;
             break;

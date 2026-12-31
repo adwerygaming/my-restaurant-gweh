@@ -9,13 +9,12 @@
 using namespace std;
 
 CartItem findItemByCode(string kode) {
-  //TODO: Implementasi pencarian item berdasarkan kode dari menu linked list dengan linear search (@GremYreep)
-  // Return true jika ditemukan, false jika tidak ditemukan
-
-  MenuNode *found = findMenuByCode(list, kode);
+  MenuNode *found = findMenuByCode(kode);
   if (found != nullptr) {
     return found->data;
   }
+
+  return CartItem(); // Return empty CartItem if not found
 }
 
 void addToCart(StackCart &s) {

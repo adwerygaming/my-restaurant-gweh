@@ -7,7 +7,7 @@
 using namespace std;
 
 void printQueue(QueueDapur q) {
-    if (isQueueEmpty(q)) {
+    if (isQueueEmpty()) {
         cout << "Antrian Kosong!" << endl;
         return;
     }
@@ -27,12 +27,12 @@ void addToHistory() {
 }
 
 void processOrder(QueueDapur &q) {
-    if (isQueueEmpty(q)) {
+    if (isQueueEmpty()) {
         cout << "Tidak ada pesanan untuk diproses." << endl;
         return;
     }
 
-    dequeue(q);
+    dequeue();
     addToHistory();
 
     OrderItem order = q.data[q.front];
